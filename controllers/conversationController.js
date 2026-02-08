@@ -4,7 +4,7 @@ import {
     archiveConversation,
     unarchiveConversation,
     resetUnreadCount,
-} from '../services/conversation/conversationService.js';
+} from '../services/conversation/conversationservice.js';
 
 export const createNewConversation = async (req, res, next) => {
     try {
