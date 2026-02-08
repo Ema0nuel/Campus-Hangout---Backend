@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: campus-hangout-backend
+    env: node
+    plan: starter # Change to 'standard' for production
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    healthCheckInterval: 30000 # 30 seconds
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+      - key: LOG_LEVEL
+        value: info
+      - key: RATE_LIMIT_WINDOW_MS
+        value: 60000
+      - key: RATE_LIMIT_MAX_REQUESTS
+        value: 100
+      # Secrets below (set in Render dashboard)
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+
+databases:
+  # Note: Supabase is hosted, so we don't create DB here
+  # Reference existing Supabase database in env vars above
